@@ -1,0 +1,31 @@
+# Secrets and credentials
+**/application.properties
+**/.env
+**/.env.*
+!.env.example
+
+# Java build files
+target/
+**/target/
+
+# Frontend dependencies and builds
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Existing exclusions
+HELP.md

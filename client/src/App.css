@@ -1,0 +1,700 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f3f0e9;
+  background: #111210;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --gold: #d6ad62;
+  --gold-hover: #edc77e;
+  --background: #111210;
+  --surface: #1b1c19;
+  --surface-light: #252620;
+  --border: #33342e;
+  --muted: #aaa99f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: #f3f0e9;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body > #root > div {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px 5% !important;
+}
+
+/* =========================
+   HEADINGS AND TEXT
+========================= */
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -1.5px;
+  color: var(--gold);
+  margin: 12px 0 0;
+}
+
+h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 600;
+  margin: 28px 0 18px;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #171712;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 11px 16px;
+  margin: 4px 5px 4px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =========================
+   INPUTS AND FORMS
+========================= */
+
+input,
+textarea,
+select {
+  width: auto;
+  max-width: 100%;
+  font: inherit;
+  color: #f3f0e9;
+  background: #20211e;
+  border: 1px solid #41423a;
+  border-radius: 6px;
+  padding: 13px 14px;
+  margin: 6px 8px 8px 0;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #85857c;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+form input {
+  min-width: 220px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+div[style*="flex-wrap"] {
+  gap: 12px !important;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+/* =========================
+   MOVIE GRID
+========================= */
+
+div[style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  align-items: start;
+  width: 100%;
+}
+
+div[style*="grid-template-columns"] > div {
+  min-width: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  padding: 10px !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+div[style*="grid-template-columns"] > div:hover {
+  border-color: #8e7448 !important;
+  transform: translateY(-4px);
+}
+
+div[style*="grid-template-columns"] img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px !important;
+}
+
+div[style*="grid-template-columns"] h3 {
+  min-height: 42px;
+  margin: 13px 2px 5px;
+}
+
+div[style*="grid-template-columns"] p {
+  font-size: 13px;
+}
+
+/* =========================
+   MOVIE DETAILS MODAL
+========================= */
+
+div[style*="position: fixed"] {
+  backdrop-filter: blur(5px);
+}
+
+div[style*="maxWidth: 650px"] {
+  background: var(--surface) !important;
+  color: #f3f0e9 !important;
+  border: 1px solid #494536;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 70px #00000080;
+}
+
+div[style*="maxWidth: 650px"] img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+div[style*="backgroundColor: rgb(41, 41, 41)"] {
+  background: var(--surface-light) !important;
+}
+
+div[style*="backgroundColor: rgb(56, 56, 56)"] {
+  background: var(--surface-light) !important;
+  border: 1px solid var(--border);
+}
+
+label {
+  color: var(--muted);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1100px) {
+  div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  body > #root > div {
+    padding: 26px 4% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  body > #root > div {
+    padding: 22px 3% !important;
+  }
+
+  form input {
+    min-width: 180px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 550px) {
+  body > #root > div {
+    padding: 18px 14px !important;
+  }
+
+  div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  div[style*="grid-template-columns"] > div {
+    padding: 8px !important;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  form input {
+    width: 100%;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  div[style*="maxWidth: 650px"] {
+    padding: 18px !important;
+  }
+
+  textarea {
+    width: 100%;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 350px) {
+  div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* =========================
+   RESPONSIVE BUTTON ALIGNMENT
+========================= */
+
+/* Consistent button sizing */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  vertical-align: middle;
+  min-height: 40px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Navigation buttons */
+div[style*="flex-wrap"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 10px !important;
+}
+
+div[style*="flex-wrap"] button {
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+/* Movie card buttons */
+div[style*="grid-template-columns"] button {
+  width: 100%;
+  min-height: 40px;
+  margin: 5px 0;
+  padding: 10px 8px;
+}
+
+/* Search form buttons */
+form button {
+  margin: 5px 5px 5px 0;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  button {
+    min-height: 42px;
+    padding: 10px 12px;
+  }
+
+  div[style*="flex-wrap"] button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  div[style*="flex-wrap"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+
+  div[style*="flex-wrap"] button {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  form button {
+    margin: 5px 4px 5px 0;
+  }
+
+  div[style*="grid-template-columns"] button {
+    font-size: 11px;
+    padding: 9px 5px;
+  }
+}
+
+/* 320px and very small screens */
+@media (max-width: 350px) {
+  button {
+    font-size: 11px;
+    padding: 9px 6px;
+    min-height: 38px;
+  }
+
+  div[style*="flex-wrap"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  div[style*="grid-template-columns"] button {
+    font-size: 11px;
+    width: 100%;
+  }
+
+  form button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
+/* Fix compact layout on 320px screens */
+@media (max-width: 350px) {
+
+  body > #root > div {
+    padding: 12px !important;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 19px;
+    margin: 16px 0 12px;
+  }
+
+  /* Keep navigation compact */
+  div[style*="flex-wrap"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 14px;
+  }
+
+  div[style*="flex-wrap"] button {
+    flex: 1 1 30%;
+    width: auto;
+    min-width: 0;
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+
+  /* Movie cards */
+  div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  div[style*="grid-template-columns"] button {
+    width: 100%;
+    font-size: 10px;
+    padding: 7px 3px;
+    min-height: 34px;
+  }
+
+  div[style*="grid-template-columns"] h3 {
+    font-size: 12px;
+    min-height: auto;
+  }
+
+  div[style*="grid-template-columns"] > div {
+    padding: 6px !important;
+  }
+
+  /* Search controls */
+  form button {
+    width: auto;
+    margin: 3px;
+  }
+}
+/* Medium-sized Logout button */
+.logout-btn {
+  min-width: 110px;
+  width: auto;
+  padding: 10px 24px;
+  font-size: 13px;
+}
+/* Professional movie card styling */
+div[style*="grid-template-columns"] > div {
+  background: #1b1c19;
+  border: 1px solid #33342e !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+div[style*="grid-template-columns"] > div:hover {
+  transform: translateY(-5px);
+  border-color: #d6ad62 !important;
+}
+
+div[style*="grid-template-columns"] img {
+  border-radius: 7px !important;
+}
+
+
+/* =========================
+   MOVIE CARD 3D EFFECT
+========================= */
+
+div[style*="grid-template-columns"] > div {
+  position: relative;
+  background: linear-gradient(145deg, #22231f, #171814);
+  border: 1px solid #393a32 !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+div[style*="grid-template-columns"] > div:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-7px);
+  border-color: #d6ad62 !important;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.5);
+}
+
+div[style*="grid-template-columns"] img {
+  transition: transform 0.35s ease;
+  transform: translateZ(12px);
+}
+
+div[style*="grid-template-columns"] > div:hover img {
+  transform: translateZ(22px) scale(1.02);
+}
+
+/* =========================
+   MOVIE CARD BUTTONS
+========================= */
+
+div[style*="grid-template-columns"] button {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  margin: 7px 0;
+  padding: 9px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  background: #d6ad62;
+  color: #171712;
+  border: 1px solid #d6ad62;
+  box-shadow: 0 3px 0 #96713a;
+  transition: all 0.2s ease;
+}
+
+div[style*="grid-template-columns"] button:hover {
+  background: #edc77e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #96713a;
+}
+
+div[style*="grid-template-columns"] button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #96713a;
+}
+
+/* =========================
+   MOBILE ADJUSTMENTS
+========================= */
+
+@media (max-width: 550px) {
+  div[style*="grid-template-columns"] > div:hover {
+    transform: translateY(-3px);
+  }
+
+  div[style*="grid-template-columns"] button {
+    min-height: 35px;
+    font-size: 10px;
+    padding: 7px 4px;
+    box-shadow: 0 2px 0 #96713a;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  div[style*="grid-template-columns"] > div,
+  div[style*="grid-template-columns"] img,
+  div[style*="grid-template-columns"] button {
+    transition: none;
+  }
+}
+
+/* =========================
+   M-TUBE HEADER
+========================= */
+
+body > #root > div > h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: #e2b96f;
+  margin: 0;
+  display: inline-block;
+  position: relative;
+}
+
+body > #root > div > h1::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: #e2b96f;
+  margin-top: 7px;
+  border-radius: 5px;
+}
+
+body > #root > div > h1 + p {
+  color: #aaa99f;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 12px 0 24px;
+}
+
+/* Welcome section */
+body > #root > div > div > h2 {
+  display: inline-block;
+  font-size: 17px;
+  margin: 8px 18px 14px 0;
+  color: #f3f0e9;
+}
+
+.logout-btn {
+  min-width: 110px;
+  width: auto;
+  padding: 10px 22px;
+  font-size: 13px;
+}
+
+/* Header separator */
+body > #root > div > hr {
+  border-top: 1px solid #34352e;
+  margin: 22px 0;
+}
+
+/* Small screens */
+@media (max-width: 550px) {
+  body > #root > div > h1 {
+    font-size: 38px;
+  }
+
+  body > #root > div > h1 + p {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+}
