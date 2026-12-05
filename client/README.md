@@ -148,3 +148,23 @@ A community-driven project built to make movie discovery and sharing more engagi
 ## 📄 License
 
 No license has been specified yet. All rights reserved unless a license is added to this repository.
+
+## 📸 Application Screenshots
+
+### Home Page
+![M-Tube Home](screenshots/home.png)
+
+### Movie Details
+![Movie Details](screenshots/movie-details.png)
+
+### Favorites
+![Favorites](screenshots/favorites.png)
+
+### Watchlist
+![Watchlist](screenshots/watchlist.png)
+
+### Nearby Theatres
+![Nearby Theatres](screenshots/theatres.png)
+
+### Reviews
+![Reviews](screenshots/reviews.png)
