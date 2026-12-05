@@ -75,7 +75,7 @@ if (password.toLowerCase().contains(username.toLowerCase())
 
     @PostMapping("/login")
     public ResponseEntity<?> login(
-            @Valid @RequestBody AuthRequest request,
+            @Valid @RequestBody LoginRequest request,
             HttpServletRequest httpRequest) {
 
         String email = request.getEmail().trim().toLowerCase();
