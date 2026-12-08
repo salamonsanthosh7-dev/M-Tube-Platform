@@ -59,7 +59,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
     "http://localhost:5173",
-    "https://m-tube-platform-9jym0qvll-salamonsanthosh7-dev.vercel.app"
+    "https://m-tube-platform-9jym0qvll-salamonsanthosh7-dev.vercel.app",
+    "https://m-tube-platform.vercel.app"
 ));
         config.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
